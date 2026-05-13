@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Innovate Company Ltd | Home</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+
+  <style>
+    *, *::before, *::after{
+      box-sizing:border-box;
+      margin:0;
+      padding:0;
+    }
+
+    :root{
+      --ink:#0f1117;
+      --cream:#f5f0e8;
+      --gold:#c8973a;
+      --rust:#b84c2e;
+      --mist:#dcd6cb;
+      --white:#ffffff;
+      --radius:4px;
+    }
+
+    body{
+      font-family:'DM Sans', sans-serif;
+      background:var(--cream);
+      color:var(--ink);
+      min-height:100vh;
+    }
+
+    /* HEADER */
+    header{
+      background:var(--ink);
+      color:var(--cream);
+      padding:22px 48px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      border-bottom:3px solid var(--gold);
+      flex-wrap:wrap;
+      gap:20px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:16px;
+    }
+
+    .logo-mark{
+      width:46px;
+      height:46px;
+      background:var(--gold);
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      font-family:'Playfair Display', serif;
+      font-size:24px;
+      font-weight:900;
+      color:var(--ink);
+    }
+
+    .brand h1{
+      font-family:'Playfair Display', serif;
+      font-size:1.35rem;
+      letter-spacing:.04em;
+    }
+
+    .brand span{
+      font-size:.78rem;
+      opacity:.6;
+      display:block;
+      margin-top:3px;
+    }
+
+    nav{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+    }
+
+    nav a{
+      text-decoration:none;
+      color:var(--cream);
+      font-size:.85rem;
+      padding:10px 18px;
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:40px;
+      transition:.2s;
+    }
+
+    nav a:hover{
+      background:var(--gold);
+      color:var(--ink);
+      border-color:var(--gold);
+    }
+
+    /* HERO */
+    .hero{
+      max-width:1300px;
+      margin:50px auto;
+      background:var(--white);
+      border-radius:8px;
+      overflow:hidden;
+      box-shadow:0 10px 50px rgba(0,0,0,.1);
+
+      display:grid;
+      grid-template-columns:380px 1fr;
+    }
+
+    /* LEFT PANEL */
+    .hero-left{
+      background:var(--ink);
+      color:var(--cream);
+      padding:60px 42px;
+      position:relative;
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      gap:34px;
+    }
+
+    .hero-left::before{
+      content:'';
+      position:absolute;
+      inset:0;
+
+      background:repeating-linear-gradient(
+        135deg,
+        transparent,
+        transparent 28px,
+        rgba(200,151,58,.06) 28px,
+        rgba(200,151,58,.06) 29px
+      );
+    }
+
+    .hero-left h2{
+      position:relative;
+      font-family:'Playfair Display', serif;
+      font-size:2.5rem;
+      line-height:1.2;
+    }
+
+    .hero-left h2 em{
+      color:var(--gold);
+      font-style:normal;
+    }
+
+    .hero-left p{
+      position:relative;
+      opacity:.7;
+      line-height:1.9;
+      font-size:.92rem;
+    }
+
+    .hero-stats{
+      position:relative;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:16px;
+    }
+
+    .stat-box{
+      border:1px solid rgba(255,255,255,.08);
+      padding:18px;
+      border-radius:6px;
+      background:rgba(255,255,255,.02);
+    }
+
+    .stat-box h3{
+      color:var(--gold);
+      font-size:1.4rem;
+      margin-bottom:4px;
+    }
+
+    .stat-box span{
+      font-size:.8rem;
+      opacity:.7;
+    }
+
+    /* RIGHT PANEL */
+    .hero-right{
+      padding:60px;
+    }
+
+    .top-badge{
+      display:inline-block;
+      background:rgba(200,151,58,.12);
+      color:var(--gold);
+      border:1px solid rgba(200,151,58,.25);
+      padding:7px 16px;
+      border-radius:40px;
+      font-size:.75rem;
+      margin-bottom:20px;
+      font-weight:600;
+    }
+
+    .hero-right h3{
+      font-family:'Playfair Display', serif;
+      font-size:2.3rem;
+      line-height:1.3;
+      margin-bottom:18px;
+    }
+
+    .hero-right h3 span{
+      color:var(--gold);
+    }
+
+    .hero-right p{
+      color:#666;
+      line-height:1.9;
+      font-size:.95rem;
+      max-width:700px;
+      margin-bottom:34px;
+    }
+
+    /* CARDS */
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:22px;
+    }
+
+    .card{
+      border:1px solid var(--mist);
+      background:#faf7f2;
+      border-radius:8px;
+      padding:28px;
+      transition:.25s;
+    }
+
+    .card:hover{
+      transform:translateY(-4px);
+      border-color:var(--gold);
+      box-shadow:0 10px 30px rgba(0,0,0,.08);
+    }
+
+    .card .icon{
+      font-size:2rem;
+      margin-bottom:16px;
+    }
+
+    .card h4{
+      font-family:'Playfair Display', serif;
+      margin-bottom:10px;
+      font-size:1.15rem;
+    }
+
+    .card p{
+      margin-bottom:20px;
+      font-size:.88rem;
+      line-height:1.7;
+      color:#666;
+    }
+
+    .card a{
+      text-decoration:none;
+      font-size:.84rem;
+      color:var(--rust);
+      font-weight:600;
+      transition:.2s;
+    }
+
+    .card a:hover{
+      color:var(--gold);
+    }
+
+    /* CTA */
+    .cta{
+      margin-top:40px;
+      padding-top:30px;
+      border-top:1px solid var(--mist);
+
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .cta p{
+      margin:0;
+      font-size:.88rem;
+      color:#777;
+    }
+
+    .btn-group{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+    }
+
+    .primary-btn,
+    .secondary-btn{
+      text-decoration:none;
+      padding:13px 24px;
+      border-radius:var(--radius);
+      font-size:.88rem;
+      font-weight:600;
+      transition:.2s;
+    }
+
+    .primary-btn{
+      background:var(--ink);
+      color:var(--cream);
+    }
+
+    .primary-btn:hover{
+      background:var(--gold);
+      color:var(--ink);
+    }
+
+    .secondary-btn{
+      border:1.5px solid var(--mist);
+      color:#777;
+      background:transparent;
+    }
+
+    .secondary-btn:hover{
+      border-color:var(--rust);
+      color:var(--rust);
+    }
+
+    /* FOOTER */
+    footer{
+      text-align:center;
+      padding:28px;
+      font-size:.75rem;
+      color:#999;
+    }
+
+    /* RESPONSIVE */
+    @media(max-width:900px){
+
+      .hero{
+        grid-template-columns:1fr;
+        margin:0;
+        border-radius:0;
+      }
+
+      .hero-left{
+        padding:40px 28px;
+      }
+
+      .hero-right{
+        padding:40px 28px;
+      }
+
+      .cards{
+        grid-template-columns:1fr;
+      }
+
+      header{
+        padding:22px 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+
+  <div class="brand">
+
+    <div class="logo-mark">I</div>
+
+    <div>
+      <h1>Innovate Company Ltd</h1>
+      <span>Nyagatare District · Digital Student Platform</span>
+    </div>
+
+  </div>
+
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">Student Portal</a>
+    <a href="#">Library</a>
+    <a href="#">Admissions</a>
+    <a href="#">Contact</a>
+  </nav>
+
+</header>
+
+<section class="hero">
+
+  <!-- LEFT SIDE -->
+  <div class="hero-left">
+
+    <h2>
+      Welcome to<br/>
+      <em>Innovate</em><br/>
+      Digital Hub
+    </h2>
+
+    <p>
+      A modern academic platform designed to simplify student
+      services, digital learning, admissions, and library
+      management within one connected environment.
+    </p>
+
+    <div class="hero-stats">
+
+      <div class="stat-box">
+        <h3>5K+</h3>
+        <span>Registered Students</span>
+      </div>
+
+      <div class="stat-box">
+        <h3>250+</h3>
+        <span>Digital Resources</span>
+      </div>
+
+      <div class="stat-box">
+        <h3>15+</h3>
+        <span>Academic Programmes</span>
+      </div>
+
+      <div class="stat-box">
+        <h3>24/7</h3>
+        <span>Online Access</span>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- RIGHT SIDE -->
+  <div class="hero-right">
+
+    <div class="top-badge">
+      🎓 Integrated Education Platform
+    </div>
+
+    <h3>
+      Everything students need in
+      <span>one place</span>
+    </h3>
+
+    <p>
+      Access registration services, login portals, digital library
+      systems, academic records, announcements, and more through
+      a secure and professionally designed platform.
+    </p>
+
+    <div class="cards">
+
+      <div class="card">
+
+        <div class="icon">📝</div>
+
+        <h4>Student Registration</h4>
+
+        <p>
+          Apply for admission and submit your academic information
+          through the online registration system.
+        </p>
+
+        <a href="#">
+          Open Registration →
+        </a>
+
+      </div>
+
+      <div class="card">
+
+        <div class="icon">🔐</div>
+
+        <h4>Student Login</h4>
+
+        <p>
+          Securely access your student dashboard, timetable,
+          grades, and academic profile.
+        </p>
+
+        <a href="#">
+          Login to Portal →
+        </a>
+
+      </div>
+
+      <div class="card">
+
+        <div class="icon">📚</div>
+
+        <h4>Digital Library</h4>
+
+        <p>
+          Browse educational materials, books, journals,
+          and academic resources anytime.
+        </p>
+
+        <a href="#">
+          Visit Library →
+        </a>
+
+      </div>
+
+      <div class="card">
+
+        <div class="icon">🎉</div>
+
+        <h4>Student Activities</h4>
+
+        <p>
+          Discover events, entertainment programmes,
+          student clubs, and campus activities.
+        </p>
+
+        <a href="#">
+          Explore Activities →
+        </a>
+
+      </div>
+
+    </div>
+
+    <div class="cta">
+
+      <p>
+        Start your academic journey with Innovate Company Ltd today.
+      </p>
+
+      <div class="btn-group">
+
+        <a href="#" class="primary-btn">
+          Get Started →
+        </a>
+
+        <a href="#" class="secondary-btn">
+          Learn More
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<footer>
+  © 2026 Innovate Company Ltd · Nyagatare District, Rwanda · All Rights Reserved
+</footer>
+
+</body>
+</html>
